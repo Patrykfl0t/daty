@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daty</title>
+    <style>
+        /* wygląd ogólny (zgodny z Twoim wzorem) */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 20px;
+    color: #222;
+}
+
+/* główny kontener tak jak w Twoim przykładzie */
+.wrapper {
+    width: 500px;
+    max-width: calc(100% - 40px);
+    margin: 30px auto;
+    padding: 20px;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.07);
+    text-align: center;
+}
+
+/* nagłówek */
+h1 {
+    color: #000000;
+    margin: 0 0 18px 0;
+    font-size: 1.6rem;
+}
+
+/* element z aktualnym czasem */
+.element {
+    margin-bottom: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* rząd formularza (label + input) */
+.form-row {
+    margin: 10px auto;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* label wewnątrz form-row */
+.form-row label {
+    width: 120px;
+    font-size: 0.95rem;
+}
+
+/* input typu date - styl przypominający Twój input text */
+.form-row input[type="date"],
+.form-row input[type="text"],
+.form-row input[type="color"] {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-col
+
+    </style>
+</head>
+<body>
+    <h1>DATY</h1>
+
+    <div class="element"></div>
+
+    <label for="selDay">
+        Wybierz dzień:
+        <input type="date" name="selDay" id="selDay">
+    </label>
+
+    <div class="lokalne-daty"></div>
+    <div class="roznica-dni"></div>
+
+    <script>
+        const now = new Date();
+        const el = document.querySelector(".element");
+        const localEl = document.querySelector(".lokalne-daty");
+        const diffEl = document.querySelector(".roznica-dni");
+        const selDayInp = document.querySelector("#selDay");
+
+        const html = 
+        `Jest teraz czas: ${now.getHours()} : ${now.getMinutes()} : ${now.getSeconds()}<br>
+        Dnia: ${now.getDate()} . ${now.getMonth() + 1} . ${now.getFullYear()}`;
+        el.innerHTML = html;
+
+        selDayInp.addEventListener("change", function() {
+            const selDay = new Date(this.value);
+            if (isNaN(selDay)) {
+                localEl.innerHTML = "";
+                diffEl.innerHTML = "";
+                return;
+            }
+
+            const options = {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            };
+
+            const deDate = selDay.toLocaleDateString("de-DE", options);
+            const arDate = selDay.toLocaleDateString("ar-EG", options);
+            const plDate = selDay.toLocaleDateString("pl-PL", options);
+            const usDate = selDay.toLocaleDateString("en-US", options);
+            const jpDate = selDay.toLocaleDateString("ja-JP", options);
+
+            localEl.innerHTML = `
+                <h2>Wybrana data w różnych krajach:</h2>
+                <ul>
+                    <li>Polska: ${plDate}</li>
+                    <li>Niemcy: ${deDate}</li>
+                    <li>Egipt: ${arDate}</li>
+                    <li>USA: ${usDate}</li>
+                    <li>Japonia: ${jpDate}</li>
+                </ul>
+            `;
+
+            const dzien = 1000 * 60 * 60 * 24;
+            const dif = selDay.getTime() - now.getTime();
+            const roznica = Math.round(dif / dzien);
+
+            let text = "";
+            if (roznica > 0) {
+                text = `Do wybranej daty pozostało ${roznica} dni.`;
+            } else if (roznica < 0) {
+                text = `Wybrana data była ${Math.abs(roznica)} dni temu.`;
+            } else {
+                text = `To jest dzisiaj`;
+            }
+
+            diffEl.innerHTML = `<h2>Różnica dni:</h2>${text}`;
+        });
+    </script>
+</body>
+</html>
